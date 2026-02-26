@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shadow AI | Classified Cyber Module</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --neon-cyan: #00f2ff;
+    --neon-blue: #0072ff;
+    --neon-red: #ff003c;
+    --glass-bg: rgba(10, 15, 31, 0.9); /* Slightly more opaque for readability */
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #000;
+    color: #e5e7eb;
+    overflow-x: hidden;
+    padding-top: 80px;
+}
+
+/* --- CINEMATIC CRT & SCANLINE OVERLAY --- */
+body::before {
+    content: " ";
+    display: block;
+    position: fixed;
+    top: 0; left: 0; bottom: 0; right: 0;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+                linear-gradient(90deg, rgba(255, 0, 0, 0.02), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.02));
+    z-index: 9999;
+    background-size: 100% 3px, 3px 100%;
+    pointer-events: none;
+}
+
+/* --- HIGH-TECH LOADER --- */
+#cinemaLoader {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100vh;
+    background: #000;
+    z-index: 100000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+}
+
+.loader-glitch {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 900;
+    color: var(--neon-cyan);
+    font-size: 1.5rem;
+    letter-spacing: 10px;
+    text-transform: uppercase;
+    animation: glitchText 1s infinite;
+}
+
+@keyframes glitchText {
+    0% { transform: skew(0deg); text-shadow: 2px 0 var(--neon-red); }
+    20% { transform: skew(3deg); text-shadow: -2px 0 var(--neon-cyan); }
+    40% { transform: skew(-3deg); text-shadow: 2px 0 var(--neon-red); }
+    100% { transform: skew(0deg); }
+}
+
+/* --- BACKGROUND CANVAS (OPACITY ADJUSTED) --- */
+#particles {
+    position: fixed;
+    top: 0; left: 0;
+    z-index: -1;
+    opacity: 0.15; /* Decreased rain opacity for better view */
+    filter: blur(1px); /* Added slight blur to rain */
+}
+
+/* --- SCROLL PROGRESS --- */
+#progressBar {
+    position: fixed;
+    top: 0; left: 0;
+    height: 4px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue), var(--neon-red));
+    width: 0%;
+    z-index: 10001;
+    box-shadow: 0 0 15px var(--neon-cyan);
+}
+
+/* --- TOP NOTIFICATION ALERT --- */
+#topAlert {
+    position: fixed;
+    top: -100px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 90%;
+    max-width: 600px;
+    background: rgba(255, 0, 60, 0.1);
+    backdrop-filter: blur(15px);
+    border: 1px solid var(--neon-red);
+    color: #fff;
+    padding: 15px 25px;
+    border-radius: 0 0 20px 20px;
+    z-index: 10002;
+    transition: top 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+    text-align: center;
+    font-family: 'Orbitron', sans-serif;
+    box-shadow: 0 5px 30px rgba(255, 0, 60, 0.3);
+}
+
+#topAlert.show {
+    top: 0;
+}
+
+/* --- NAVBAR --- */
+.navbar {
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(0, 242, 255, 0.2);
+}
+
+.navbar-brand {
+    font-family: 'Orbitron', sans-serif;
+    font-weight: 700;
+    color: var(--neon-cyan) !important;
+    text-shadow: 0 0 10px var(--neon-cyan);
+}
+
+/* --- HERO --- */
+.hero {
+    text-align: center;
+    padding: 120px 20px 80px;
+}
+
+.hero h1 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: clamp(2rem, 8vw, 4rem);
+    font-weight: 900;
+    background: linear-gradient(180deg, #fff 0%, var(--neon-cyan) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    margin-bottom: 20px;
+    filter: drop-shadow(0 0 15px rgba(0, 242, 255, 0.5));
+}
+
+.hero p {
+    font-size: 1.1rem;
+    color: #9ca3af;
+    letter-spacing: 2px;
+}
+
+/* --- SECTION CARD --- */
+.section {
+    background: var(--glass-bg);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 0px 40px 0px 40px;
+    padding: 50px;
+    margin-bottom: 60px;
+    position: relative;
+    overflow: hidden;
+    transition: 0.5s;
+}
+
+.section:hover {
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 40px rgba(0, 242, 255, 0.15);
+}
+
+.section h2 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 28px;
+    margin-bottom: 30px;
+    color: var(--neon-cyan);
+}
+
+/* --- ALERT BOXES --- */
+.alert-box {
+    margin-top: 20px;
+    padding: 25px;
+    background: rgba(0, 0, 0, 0.5);
+    border-left: 5px solid var(--neon-blue);
+    border-radius: 4px;
+    font-size: 18px;
+}
+
+.alert-danger {
+    border-left-color: var(--neon-red) !important;
+    background: rgba(255, 0, 60, 0.05) !important;
+    color: #ffb3b3 !important;
+}
+
+/* --- VS VIEW --- */
+.vs-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.vs-card {
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(0,0,0,0.4);
+}
+
+.vs-card.secure { border-top: 4px solid #00ff88; }
+.vs-card.shadow { border-top: 4px solid var(--neon-red); }
+
+.vs-card h4 { font-family: 'Orbitron', sans-serif; margin-bottom: 20px; }
+
+.vs-item {
+    padding: 10px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 16px;
+}
+
+/* --- FOOTER --- */
+.footer {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.footer h3 {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 32px;
+    background: linear-gradient(90deg, var(--neon-cyan), var(--neon-blue));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.big { font-size: 24px; font-weight: 700; }
+.highlight { color: var(--neon-red); font-weight: 800; }
+.important { color: var(--neon-cyan); font-weight: 800; }
+
+@media (max-width: 768px) {
+    .vs-container { grid-template-columns: 1fr; }
+    .section { padding: 30px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cinemaLoader">
+    <div class="loader-glitch">System Init...</div>
+</div>
+
+<div id="progressBar"></div>
+
+<div id="topAlert">
+    <i class="fas fa-exclamation-triangle"></i> SECURITY PROTOCOL BREACH: SHADOW AI DETECTED
+</div>
+
+<canvas id="particles"></canvas>
+
+<nav class="navbar navbar-expand-lg fixed-top">
+    <div class="container">
+        <a class="navbar-brand" href="#">SHADOW AI // PROTOCOL</a>
+    </div>
+</nav>
+
+<div class="container">
+
+    <header class="hero" data-aos="zoom-in">
+        <h1>😎 Shadow AI – The “Secret Agent” of Your Office</h1>
+        <p>Cybersecurity Awareness | Professional Study Module</p>
+    </header>
+
+    <div class="section" data-aos="fade-up">
+        <h2>🤫 What is Shadow AI?</h2>
+        <p class="big">
+        Shadow AI is when someone uses <span class="important">AI tools</span> without telling the company or college.
+        </p>
+        <div class="alert-box">“Don’t worry, I’m just using AI for small help…”</div>
+        <div class="alert-box alert-danger">Meanwhile AI be like: <span class="highlight">“Thank you for the confidential data.”</span></div>
+        <div class="alert-box alert-danger">And IT department be like: <span class="highlight">“WHAT confidential data???”</span></div>
+    </div>
+
+    <div class="section" data-aos="fade-up">
+        <h2>💼 Real-Time Office Example</h2>
+        <div class="alert-box">A bank employee thinks:</div>
+        <div class="alert-box">“I’ll just upload customer loan data to a free AI website to summarize it. It’s just for 2 minutes.”</div>
+        <div class="alert-box alert-danger">
+        2 minutes later:<br>AI has the data<br>Website stores the data<br>Maybe someone else accesses it<br>IT team has no idea
+        </div>
+        <div class="alert-box alert-danger big">Result? <span class="highlight">Promotion cancelled. Meeting scheduled. Laptop checked.</span></div>
+    </div>
+
+    <div class="section" data-aos="fade-up">
+        <h2>🎓 Real-Time College Example</h2>
+        <div class="alert-box">A student says:</div>
+        <div class="alert-box">“Sir, I only uploaded the full project file for grammar correction.”</div>
+        <div class="alert-box alert-danger">
+        But that “free AI tool” now has:<br>Full project<br>Research data<br>Survey results<br>Possibly copied ideas
+        </div>
+        <div class="alert-box alert-danger">Next year someone else submits the same topic.<br>Student: “Sir, plagiarism?”<br>AI: “I was just helping.”</div>
+    </div>
+
+    <div class="section" data-aos="fade-up">
+        <h2>💣 Why It’s Dangerous (Funny but True)</h2>
+        <div class="alert-box">Using Shadow AI is like:</div>
+        <div class="alert-box alert-danger">
+        Sharing your <span class="highlight">ATM PIN</span> for quick calculation<br>
+        Giving your <span class="highlight">house key</span> to a stranger<br>
+        Sending your <span class="highlight">confidential secrets</span> to random pages
+        </div>
+        <div class="alert-box alert-danger big">Feels small. Becomes big. Very big.</div>
+    </div>
+
+    <div class="section" data-aos="fade-up">
+        <h2>🆚 Normal AI vs Shadow AI</h2>
+        <div class="vs-container">
+            <div class="vs-card secure">
+                <h4 style="color: #00ff88;">✔ NORMAL AI</h4>
+                <div class="vs-item">Approved</div>
+                <div class="vs-item">Secure</div>
+                <div class="vs-item">IT knows</div>
+                <div class="vs-item">Safe</div>
+            </div>
+            <div class="vs-card shadow">
+                <h4 style="color: var(--neon-red);">❌ SHADOW AI</h4>
+                <div class="vs-item">Secret</div>
+                <div class="vs-item">Unknown websites</div>
+                <div class="vs-item">IT clueless</div>
+                <div class="vs-item">Risky business</div>
+            </div>
+        </div>
+        <div class="alert-box mt-4">IT team when Shadow AI is used: “We protect servers… not secrets uploaded at 2 AM.”</div>
+    </div>
+
+    <div class="section" data-aos="fade-up">
+        <h2>🚨 Final Message</h2>
+        <div class="alert-box big">AI is powerful. AI is helpful. AI is smart.</div>
+        <div class="alert-box alert-danger big">But when used secretly, AI becomes <span class="highlight">Shadow AI.</span></div>
+        <div class="alert-box alert-danger big">And Shadow AI is not a superhero. It’s a <span class="highlight">cybersecurity villain in disguise.</span></div>
+    </div>
+
+    <footer class="footer">
+        <div style="width:100px; height:2px; background:var(--neon-cyan); margin:0 auto 20px;"></div>
+        <p>Created & Presented By</p>
+        <h3>Rajkumar & Anand</h3>
+    </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+
+<script>
+AOS.init({ duration: 1000 });
+
+window.onload = function(){
+    setTimeout(function(){
+        document.getElementById("cinemaLoader").style.opacity="0";
+        setTimeout(()=> document.getElementById("cinemaLoader").style.display="none", 500);
+    },2000);
+};
+
+window.onscroll = function(){
+    let winScroll = document.documentElement.scrollTop;
+    let height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+    let scrolled = (winScroll / height) * 100;
+    document.getElementById("progressBar").style.width = scrolled + "%";
+
+    // Show top notify alert at the end
+    if(scrolled > 95){
+        document.getElementById("topAlert").classList.add("show");
+    } else {
+        document.getElementById("topAlert").classList.remove("show");
+    }
+};
+
+const canvas = document.getElementById("particles");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+const binary = "0101011101";
+const fontSize = 16;
+const columns = canvas.width / fontSize;
+const drops = [];
+for (let x = 0; x < columns; x++) drops[x] = 1;
+
+function drawMatrix() {
+    ctx.fillStyle = "rgba(0, 0, 0, 0.05)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "#00f2ff"; 
+    ctx.font = fontSize + "px Orbitron";
+    for (let i = 0; i < drops.length; i++) {
+        const text = binary.charAt(Math.floor(Math.random() * binary.length));
+        ctx.fillText(text, i * fontSize, drops[i] * fontSize);
+        if (drops[i] * fontSize > canvas.height && Math.random() > 0.975) drops[i] = 0;
+        drops[i]++;
+    }
+}
+setInterval(drawMatrix, 60);
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
